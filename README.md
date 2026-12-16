@@ -185,4 +185,4 @@ In Godot, build the project's C# solution once, then enable the `PolyPet` plugin
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
