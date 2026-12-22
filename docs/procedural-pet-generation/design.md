@@ -224,7 +224,7 @@ These are plausible extensions, but they are not part of the current feature sco
 The repository includes standalone sample projects that are independently distributable:
 
 - `Samples/PolyPetDemoGodot/` — A standalone Godot project with the PolyPet addon copied into `addons/PolyPet/`.
-- `Samples/PolyPetDemoUnity/` — A standalone Unity project with the PolyPet package copied into `Packages/com.shilo.polypet/`.
+- `Samples/PolyPetDemoUnity/` — A standalone Unity project with the PolyPet package copied into `Packages/dev.shilogic.polypet/`.
 
 The addon and package folders inside sample projects are managed by CI (sync-core and release workflows copy from the source `Godot/` and `Unity/` directories) and are gitignored. After a fresh clone, contributors must run the sync workflow or copy manually.
 

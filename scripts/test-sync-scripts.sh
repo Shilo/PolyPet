@@ -18,7 +18,7 @@ mkdir -p \
   "$workspace/failure/Godot/addons/PolyPet/Samples" \
   "$workspace/failure/Unity/Runtime/Core" \
   "$workspace/failure/Samples/PolyPetDemoGodot/addons/PolyPet" \
-  "$workspace/failure/Samples/PolyPetDemoUnity/Packages/com.shilo.polypet" \
+  "$workspace/failure/Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet" \
   "$workspace/failure/scripts" \
   "$workspace/outside"
 
@@ -82,7 +82,7 @@ path="res://addons/PolyPet/Samples/Assets/shuffle.svg"
 EOF
 
 cat > "$workspace/success/Unity/package.json" <<'EOF'
-{ "name": "com.shilo.polypet", "version": "9.9.9" }
+{ "name": "dev.shilogic.polypet", "version": "9.9.9" }
 EOF
 
 cat > "$workspace/success/Core/Core.csproj" <<'EOF'
@@ -99,12 +99,12 @@ EOF
 test -f "$workspace/success/Godot/addons/PolyPet/Core/PolyPetGenerator.cs"
 test -f "$workspace/success/Unity/Runtime/Core/PolyPetGenerator.cs"
 test -f "$workspace/success/Samples/PolyPetDemoGodot/addons/PolyPet/plugin.cfg"
-test -f "$workspace/success/Samples/PolyPetDemoUnity/Packages/com.shilo.polypet/package.json"
+test -f "$workspace/success/Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet/package.json"
 test ! -f "$workspace/success/Godot/addons/PolyPet/Core/Core.csproj"
 test ! -f "$workspace/success/Unity/Runtime/Core/Core.csproj"
 
 cmp "$workspace/success/Godot/addons/PolyPet/plugin.cfg" "$workspace/success/Samples/PolyPetDemoGodot/addons/PolyPet/plugin.cfg"
-cmp "$workspace/success/Unity/package.json" "$workspace/success/Samples/PolyPetDemoUnity/Packages/com.shilo.polypet/package.json"
+cmp "$workspace/success/Unity/package.json" "$workspace/success/Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet/package.json"
 grep -q 'uid="uid://sceneuid"' "$workspace/success/Godot/addons/PolyPet/Samples/UidScene.tscn"
 grep -q 'uid="uid://scriptuid"' "$workspace/success/Godot/addons/PolyPet/Samples/UidScene.tscn"
 grep -q 'uid="uid://importuid"' "$workspace/success/Godot/addons/PolyPet/Samples/uid.import"
@@ -142,7 +142,7 @@ fi
 
 test -f "$workspace/failure/Samples/PolyPetDemoGodot/addons/PolyPet/keep.txt"
 
-cat > "$workspace/failure/Samples/PolyPetDemoUnity/Packages/com.shilo.polypet/keep.txt" <<'EOF'
+cat > "$workspace/failure/Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet/keep.txt" <<'EOF'
 keep me
 EOF
 
@@ -150,7 +150,7 @@ if bash "$workspace/failure/scripts/sync-unity-sample.sh"; then
   exit 1
 fi
 
-test -f "$workspace/failure/Samples/PolyPetDemoUnity/Packages/com.shilo.polypet/keep.txt"
+test -f "$workspace/failure/Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet/keep.txt"
 
 grep -q 'bash ./scripts/sync-godot-sample.sh' "$repo_root/.github/workflows/sync-core.yml"
 grep -q 'bash ./scripts/sync-unity-sample.sh' "$repo_root/.github/workflows/sync-core.yml"

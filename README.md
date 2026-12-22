@@ -30,8 +30,18 @@ Add via `Window > Package Manager > + > Add package from git URL`:
 https://github.com/Shilo/PolyPet.git?path=Unity
 ```
 
-Or download `PolyPet-Unity-x.y.z.zip` from [Releases](https://github.com/Shilo/PolyPet/releases) and extract it into `Packages/com.shilo.polypet/`.
+Or download `PolyPet-Unity-x.y.z.zip` from [Releases](https://github.com/Shilo/PolyPet/releases) and extract it into `Packages/dev.shilogic.polypet/`.
 Releases are cut from a fully synced release commit on `main`. The release workflow refreshes engine adapters and sample projects before tagging so release assets and repository state stay aligned.
+
+#### Upgrading from `com.shilo.polypet`
+
+The package ID is now `dev.shilogic.polypet`. Unity treats it as a different package, and having both installed breaks compilation, so replace the old one instead of adding the new one next to it. Close Unity, then in `Packages/manifest.json` replace the `"com.shilo.polypet"` line with:
+
+```json
+"dev.shilogic.polypet": "https://github.com/Shilo/PolyPet.git?path=Unity"
+```
+
+If you installed the zip, delete `Packages/com.shilo.polypet/` before extracting the new one. Scripts, scenes, and prefabs keep working: namespaces, assembly names, and asset GUIDs did not change.
 
 ### Godot
 
@@ -171,7 +181,7 @@ The addon and package folders inside the sample projects are **managed by CI** (
 cp -r Godot/addons/PolyPet Samples/PolyPetDemoGodot/addons/PolyPet
 
 # Unity sample
-cp -r Unity Samples/PolyPetDemoUnity/Packages/com.shilo.polypet
+cp -r Unity Samples/PolyPetDemoUnity/Packages/dev.shilogic.polypet
 ```
 
 If you make changes inside the sample-owned addon/package folders and want to copy them back into the main adapter folders, use:

@@ -19,7 +19,7 @@ function Get-LastExitCodeOrDefault {
 }
 
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
-$sourceDir = Join-Path $repoRoot "Samples\PolyPetDemoUnity\Packages\com.shilo.polypet"
+$sourceDir = Join-Path $repoRoot "Samples\PolyPetDemoUnity\Packages\dev.shilogic.polypet"
 $destDir = Join-Path $repoRoot "Unity"
 $stagingRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("polypet-unity-sync-" + [System.Guid]::NewGuid().ToString("N"))
 $exitCode = 0

@@ -164,7 +164,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Standalone: com.shilo.polypetdemounity
+    Standalone: dev.shilogic.polypetdemounity
   buildNumber:
     Standalone: 0
     VisionOS: 0

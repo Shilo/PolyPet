@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.shilo.polypet": {
-      "version": "file:com.shilo.polypet",
+    "dev.shilogic.polypet": {
+      "version": "file:dev.shilogic.polypet",
       "depth": 0,
       "source": "embedded",
       "dependencies": {
