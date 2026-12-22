@@ -1,6 +1,6 @@
 {
   "name": "dev.shilogic.polypet",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "displayName": "PolyPet",
   "description": "Acute-ly polygon pet creator. Procedural 2D generator inspired by Tamagotchi, Peridot, and Geometry Wars.",
   "unity": "6000.4",
